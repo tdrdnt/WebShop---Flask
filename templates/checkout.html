@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Checkout</h1>
+<form method="post">
+    <div class="mb-3">
+        <input name="full_name" class="form-control" placeholder="Nume complet" required>
+    </div>
+    <div class="mb-3">
+        <input name="email" type="email" class="form-control" placeholder="Email" required>
+    </div>
+    <div class="mb-3">
+        <input name="phone" type="tel" class="form-control" placeholder="Număr de telefon" required>
+    </div>
+    <div class="mb-3">
+        <input name="address" class="form-control" placeholder="Adresă" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Metoda de plată</label>
+        <div class="btn-group" role="group" aria-label="Metoda de plată">
+            <input type="radio" class="btn-check" name="payment_method" id="cash" value="cash" autocomplete="off" required>
+            <label class="btn btn-outline-primary" for="cash">Cash</label>
+
+            <input type="radio" class="btn-check" name="payment_method" id="card" value="card" autocomplete="off">
+            <label class="btn btn-outline-primary" for="card">Card</label>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-success">Trimite comanda</button>
+</form>
+{% endblock %}

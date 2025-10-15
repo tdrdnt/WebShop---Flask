@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+<h2 class="mb-4"><i class="bi bi-cart"></i> Coșul tău</h2>
+    {% if items %}
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Produs</th>
+                    <th>Cantitate</th>
+                    <th>Preț unitar</th>
+                    <th>Total</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item, qty in items %}
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <img src="{{ item.image_url }}" alt="{{ item.name }}" class="img-thumbnail me-3" style="width: 80px; height: 80px; object-fit: cover;">
+                            <div>
+                                <strong>{{ item.name }}</strong><br>
+                                <small class="text-muted">{{ item.description }}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>{{ qty }}</td>
+                    <td>{{ "%.2f"|format(item.price) }} $</td>
+                    <td><strong>{{ "%.2f"|format(item.price * qty) }} $</strong></td>
+                    <td>
+                        <a href="/cart/remove-item?id={{ item.id }}" class="btn btn-sm btn-outline-danger">Șterge</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <a href="/checkout" class="btn btn-primary mt-3 float-end">Finalizare comandă</a>
+    {% else %}
+        <p>Coșul tău este gol.</p>
+    {% endif %}
+</div>
+{% endblock %}
